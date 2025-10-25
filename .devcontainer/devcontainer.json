@@ -1,0 +1,22 @@
+{
+    "name": "Code-Server com GitHub Copilot",
+    "image": "lscr.io/linuxserver/code-server:latest",
+    "settings": {
+        "code-server.serviceUrl": "https://marketplace.visualstudio.com/_apis/public/gallery",
+        "code-server.cacheUrl": "https://vscode.blob.core.windows.net/gallery/index",
+        "code-server.itemUrl": "https://marketplace.visualstudio.com/items"
+    },
+    "extensions": [
+        "github.copilot",
+        "github.copilot-chat"
+    ],
+    "runArgs": [
+        "--publish=8443:8443"
+    ],
+    "containerEnv": {
+        "DISABLE_AUTH": "true",
+        "EXTENSIONS_GALLERY": "{\"serviceUrl\": \"https://marketplace.visualstudio.com/_apis/public/gallery\", \"cacheUrl\": \"https://vscode.blob.core.windows.net/gallery/index\", \"itemUrl\": \"https://marketplace.visualstudio.com/items\"}"
+    },
+    "appPort": ["8443"],
+    "postCreateCommand": "code-server --bind-addr 0.0.0.0:8443"
+}
